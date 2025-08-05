@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>People App</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { padding: 6px; margin-right: 8px; }
+        button { padding: 6px 10px; }
+        ul { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>People List</h1>
+    <input type="text" id="nameInput" placeholder="Enter name" />
+    <button onclick="addPerson()">Add</button>
+    <ul id="peopleList"></ul>
+
+    <script>
+        async function fetchPeople() {
+            const res = await fetch('/people');
+            const people = await res.json();
+            const list = document.getElementById('peopleList');
+            list.innerHTML = '';
+            people.forEach(p => {
+                const li = document.createElement('li');
+                li.textContent = p.name + ' (id: ' + p.id + ')';
+
+                list.appendChild(li);
+            });
+        }
+
+        async function addPerson() {
+    const input = document.getElementById('nameInput');
+    const name = input.value.trim();
+    if (!name) return;
+    const res = await fetch('/add?name=' + encodeURIComponent(name));
+    if (!res.ok) {
+        alert("Failed to add person");
+        return;
+    }
+    input.value = '';
+    fetchPeople();
+}
+
+
+        window.onload = fetchPeople;
+    </script>
+</body>
+</html>

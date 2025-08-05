@@ -1,0 +1,10 @@
+<!-- <html>
+  <body>
+    <h1>User List</h1>
+    <ul>
+      % for user in users:
+        <li>${user.name}</li>
+      % endfor
+    </ul>
+  </body>
+</html> -->
